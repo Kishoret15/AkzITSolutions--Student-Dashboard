@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Dashboard</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <aside class="sidebar" id="sidebar">
+        <div class="logo">
+            <i class="fas fa-graduation-cap"></i>
+            <h2>EduTrack</h2>
+        </div>
+        
+        <nav>
+            <a href="#" class="nav-link active" data-page="dashboard">
+                <i class="fas fa-home"></i> Dashboard
+            </a>
+            <a href="#" class="nav-link" data-page="courses">
+                <i class="fas fa-book"></i> Courses
+            </a>
+            <a href="#" class="nav-link" data-page="assignments">
+                <i class="fas fa-tasks"></i> Assignments
+            </a>
+            <a href="#" class="nav-link" data-page="attendance">
+                <i class="fas fa-calendar-check"></i> Attendance
+            </a>
+            <a href="#" class="nav-link" data-page="grades">
+                <i class="fas fa-chart-bar"></i> Grades
+            </a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <button id="themeToggle" class="theme-btn">
+                <i class="fas fa-moon"></i> Dark Mode
+            </button>
+            <div class="user">
+                <img src="https://ui-avatars.com/api/?name=John+Doe&background=4f46e5&color=fff&size=40" alt="User">
+                <div>
+                    <p class="name">John Doe</p>
+                    <p class="role">Student</p>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <!-- ===== MAIN CONTENT ===== -->
+    <main class="main">
+        <!-- Header -->
+        <header class="header">
+            <button class="menu-btn" id="menuBtn"><i class="fas fa-bars"></i></button>
+            <h1 id="pageTitle">Dashboard</h1>
+            <div class="header-right">
+                <span id="currentDate"></span>
+                <button class="notif"><i class="fas fa-bell"></i><span class="badge">3</span></button>
+            </div>
+        </header>
+
+        <!-- ===== DASHBOARD ===== -->
+        <section id="dashboard" class="page active">
+            <div class="stats">
+                <div class="stat-card">
+                    <div class="stat-icon blue"><i class="fas fa-book"></i></div>
+                    <div>
+                        <h3>Courses</h3>
+                        <p class="stat-num" id="totalCourses">0</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon green"><i class="fas fa-check-circle"></i></div>
+                    <div>
+                        <h3>Completed</h3>
+                        <p class="stat-num" id="completedAssignments">0</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon yellow"><i class="fas fa-clock"></i></div>
+                    <div>
+                        <h3>Pending</h3>
+                        <p class="stat-num" id="pendingAssignments">0</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon red"><i class="fas fa-percent"></i></div>
+                    <div>
+                        <h3>Attendance</h3>
+                        <p class="stat-num" id="attendancePercent">0%</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="dashboard-grid">
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Recent Courses</h3>
+                        <a href="#" class="view-link" data-page="courses">View All</a>
+                    </div>
+                    <ul id="recentCourses"></ul>
+                </div>
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Upcoming Tasks</h3>
+                        <a href="#" class="view-link" data-page="assignments">View All</a>
+                    </div>
+                    <ul id="upcomingTasks"></ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== COURSES ===== -->
+        <section id="courses" class="page">
+            <div class="page-actions">
+                <button class="btn" id="addCourseBtn"><i class="fas fa-plus"></i> Add Course</button>
+                <div class="search">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="courseSearch" placeholder="Search courses...">
+                </div>
+            </div>
+            <div class="courses-grid" id="coursesContainer"></div>
+        </section>
+
+        <!-- ===== ASSIGNMENTS ===== -->
+        <section id="assignments" class="page">
+            <div class="page-actions">
+                <button class="btn" id="addAssignmentBtn"><i class="fas fa-plus"></i> Add Assignment</button>
+                <select id="assignmentFilter">
+                    <option value="all">All</option>
+                    <option value="pending">Pending</option>
+                    <option value="completed">Completed</option>
+                </select>
+            </div>
+            <div id="assignmentsContainer"></div>
+        </section>
+
+        <!-- ===== ATTENDANCE ===== -->
+        <section id="attendance" class="page">
+            <div class="attendance-summary">
+                <div class="attendance-circle">
+                    <svg viewBox="0 0 120 120">
+                        <circle cx="60" cy="60" r="54" fill="none" stroke="#e5e7eb" stroke-width="12"/>
+                        <circle cx="60" cy="60" r="54" fill="none" stroke="#4f46e5" stroke-width="12" 
+                                stroke-linecap="round" id="attendanceCircle" 
+                                stroke-dasharray="339.292" stroke-dashoffset="339.292"/>
+                    </svg>
+                    <div class="center">
+                        <span id="attendancePercentLarge">0%</span>
+                        <small>Overall</small>
+                    </div>
+                </div>
+                <div class="attendance-stats">
+                    <div>
+                        <span class="label">Present</span>
+                        <span class="value" id="presentDays">0</span>
+                    </div>
+                    <div>
+                        <span class="label">Absent</span>
+                        <span class="value" id="absentDays">0</span>
+                    </div>
+                    <div>
+                        <span class="label">Total</span>
+                        <span class="value" id="totalClasses">0</span>
+                    </div>
+                </div>
+            </div>
+            <button class="btn" id="markAttendanceBtn"><i class="fas fa-plus"></i> Mark Attendance</button>
+            <table class="table" id="attendanceTable">
+                <thead>
+                    <tr>
+                        <th>Course</th>
+                        <th>Total</th>
+                        <th>Present</th>
+                        <th>Absent</th>
+                        <th>%</th>
+                    </tr>
+                </thead>
+                <tbody id="attendanceBody"></tbody>
+            </table>
+        </section>
+
+        <!-- ===== GRADES ===== -->
+        <section id="grades" class="page">
+            <div class="grades-summary">
+                <div class="gpa-card">
+                    <h3>GPA</h3>
+                    <p id="gpaDisplay">0.00</p>
+                </div>
+                <div class="grade-distribution">
+                    <h3>Grade Distribution</h3>
+                    <div id="gradeBars"></div>
+                </div>
+            </div>
+            <button class="btn" id="addGradeBtn"><i class="fas fa-plus"></i> Add Grade</button>
+            <table class="table" id="gradesTable">
+                <thead>
+                    <tr>
+                        <th>Course</th>
+                        <th>Credits</th>
+                        <th>Grade</th>
+                        <th>Points</th>
+                    </tr>
+                </thead>
+                <tbody id="gradesBody"></tbody>
+            </table>
+        </section>
+    </main>
+
+    <!-- ===== MODALS ===== -->
+    
+    <!-- Add Course Modal -->
+    <div class="modal" id="courseModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Add New Course</h3>
+                <button class="close" data-modal="courseModal">&times;</button>
+            </div>
+            <form id="courseForm">
+                <input type="text" id="cName" placeholder="Course Name" required>
+                <input type="text" id="cInstructor" placeholder="Instructor" required>
+                <input type="number" id="cCredits" placeholder="Credits" min="1" max="6" required>
+                <input type="color" id="cColor" value="#4f46e5">
+                <button type="submit" class="btn">Add Course</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Add Assignment Modal -->
+    <div class="modal" id="assignmentModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Add New Assignment</h3>
+                <button class="close" data-modal="assignmentModal">&times;</button>
+            </div>
+            <form id="assignmentForm">
+                <input type="text" id="aTitle" placeholder="Assignment Title" required>
+                <select id="aCourse" required>
+                    <option value="">Select Course</option>
+                </select>
+                <input type="date" id="aDueDate" required>
+                <button type="submit" class="btn">Add Assignment</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Add Grade Modal -->
+    <div class="modal" id="gradeModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Add Grade</h3>
+                <button class="close" data-modal="gradeModal">&times;</button>
+            </div>
+            <form id="gradeForm">
+                <select id="gCourse" required>
+                    <option value="">Select Course</option>
+                </select>
+                <input type="text" id="gValue" placeholder="Grade (A, B+, etc.)" required>
+                <button type="submit" class="btn">Add Grade</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Mark Attendance Modal -->
+    <div class="modal" id="attendanceModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Mark Attendance</h3>
+                <button class="close" data-modal="attendanceModal">&times;</button>
+            </div>
+            <form id="attendanceForm">
+                <select id="attCourse" required>
+                    <option value="">Select Course</option>
+                </select>
+                <div class="radio-group">
+                    <label>
+                        <input type="radio" name="status" value="present" checked> Present
+                    </label>
+                    <label>
+                        <input type="radio" name="status" value="absent"> Absent
+                    </label>
+                </div>
+                <button type="submit" class="btn">Save Attendance</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast"></div>
+
+    <script src="js/app.js"></script>
+</body>
+</html>
